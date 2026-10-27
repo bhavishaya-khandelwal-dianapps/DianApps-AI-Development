@@ -27,7 +27,7 @@ export function ClientStrip() {
   const logos = hero.clients;
 
   return (
-    <div className="mt-12 grid items-center gap-8 border-t border-white/12 pt-8 lg:grid-cols-12 xl:mt-10">
+    <div className="grid items-center gap-8 border-t border-white/12 lg:grid-cols-12">
       <p className="flex items-baseline gap-4 lg:col-span-3">
         <span className="text-[clamp(2.4rem,3.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-white">{count}</span>
         <span className="mono max-w-[11rem] text-[11px] uppercase leading-relaxed tracking-[0.16em] text-white/60">

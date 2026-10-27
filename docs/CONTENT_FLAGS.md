@@ -49,3 +49,9 @@ Source: `DianApps Homepage.docx`. Nothing below was silently changed. Each item 
 |---|---|---|
 | 22 | **Contact form delivery** | `POST /api/contact` validates and forwards JSON to `CONTACT_WEBHOOK_URL`. Without it, the API returns 503 and the form says the message was **not** sent. |
 | 23 | **Expertise URLs** (≈80 sitemap items) | No URL map was supplied. Items link to their parent service page with an anchor (`/services/ai-services#generative-ai`). Swap the `href`s in `src/content/sitemap.ts` once real URLs exist. |
+
+## New copy
+
+| # | Item | Current handling |
+|---|---|---|
+| 24 | **Hero laptop captions** ("Software development", "Product engineering", "Backend architecture", "AI engineering", "Cloud engineering" and their one-line descriptions) | New supporting copy, not in the doc. Written as capability descriptions only, with no figures or client claims. The laptop screens show illustrative demo UI (`app.yourproduct.com`, sample metrics), not real customer systems. |

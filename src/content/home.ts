@@ -28,6 +28,16 @@ export type Service = {
   color: string;
 };
 
+// Captions for the hero laptop's screen states. The screens show
+// representative demo UI only (see docs/CONTENT_FLAGS.md).
+export const heroCapabilities = [
+  { n: "01", title: "Software development", text: "Code, reviews and tests in one continuous flow." },
+  { n: "02", title: "Product engineering", text: "Web and mobile products your teams run on every day." },
+  { n: "03", title: "Backend architecture", text: "APIs, services and data built to scale." },
+  { n: "04", title: "AI engineering", text: "Agents that carry real workflows end to end." },
+  { n: "05", title: "Cloud engineering", text: "Infrastructure and releases that ship safely." },
+];
+
 export const servicesIntro = {
   title: "Technology That Turns Ambition Into Advantage",
   sub: "From smart apps and products to cloud infrastructure, we bring our expertise to the table and move complicated initiatives forward.",

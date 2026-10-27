@@ -474,11 +474,7 @@ details.acc summary::-webkit-details-marker {
     animation: award-sweep 0.9s var(--ease-io) both;
   }
 
-  /* ---------- Hero build scene ---------- */
-  .bslot {
-    transform: translate3d(0, 0, calc((var(--z, 0) * var(--spread, 1) + var(--enter, 0)) * 1px));
-    transform-style: preserve-3d;
-  }
+  /* Shared dark UI card (service previews) */
   .bcard {
     overflow: hidden;
     border-radius: 14px;
@@ -487,25 +483,6 @@ details.acc summary::-webkit-details-marker {
     box-shadow:
       0 40px 80px -30px rgb(0 0 0 / 0.75),
       inset 0 1px 0 rgb(255 255 255 / 0.07);
-  }
-  @keyframes wire {
-    to {
-      stroke-dashoffset: -126;
-    }
-  }
-  @keyframes packet {
-    0% {
-      left: 1.5rem;
-      opacity: 0;
-    }
-    10%,
-    90% {
-      opacity: 1;
-    }
-    100% {
-      left: calc(100% - 1.5rem);
-      opacity: 0;
-    }
   }
 
   /* ---------- Service previews ---------- */
@@ -648,17 +625,6 @@ details.acc summary::-webkit-details-marker {
     border-radius: 9999px;
     filter: blur(90px);
     translate: -50% -50%;
-  }
-  .fluted {
-    background: repeating-linear-gradient(
-      90deg,
-      rgb(255 255 255 / 0.1) 0px,
-      rgb(255 255 255 / 0.02) 4px,
-      rgb(0 0 0 / 0.22) 14px,
-      rgb(255 255 255 / 0.14) 16px,
-      rgb(255 255 255 / 0.1) 18px
-    );
-    mix-blend-mode: soft-light;
   }
   .hero-blob {
     filter: blur(80px);
@@ -884,5 +850,578 @@ details.acc summary::-webkit-details-marker {
     gap: 1.25rem;
     margin-top: auto;
     padding-bottom: 2rem;
+  }
+}
+
+/* ======================================================================
+   Hero laptop. Pose and timing come from CSS variables on .hero-frame
+   (set per frame by LaptopHero). Defaults below are the static, open
+   laptop used on mobile/tablet and with reduced motion; the sequence
+   media query further down holds the scroll-start pose for first paint.
+   ====================================================================== */
+@layer components {
+  .hero-frame {
+    position: relative;
+    isolation: isolate;
+    --lx: 0px;
+    --ly: 0px;
+    --ls: 1;
+    --cx: -12deg;
+    --cy: -9deg;
+    --cz: 0deg;
+    --lid: 12deg;
+    --power: 1;
+    --copy: 0;
+    --eco: 0;
+  }
+  .hero-backdrop {
+    background: #060504;
+  }
+  /* The section itself matches, so pin spacing never shows navy */
+  section:has(> .hero-frame),
+  section:has(> .pin-spacer > .hero-frame) {
+    background: #060504;
+  }
+  .hero-blobs {
+    transform: translateY(calc(var(--glow, 0) * -5%));
+  }
+  /* ~70% black / 30% orange: light rises from the lower right and eases out
+     over many stops so there is no visible edge or band */
+  .hero-light {
+    background:
+      radial-gradient(
+        ellipse 96% 92% at 88% 96%,
+        rgb(244 118 26) 0%,
+        rgb(240 111 21 / 0.94) 14%,
+        rgb(232 100 18 / 0.8) 28%,
+        rgb(214 82 15 / 0.6) 42%,
+        rgb(184 62 12 / 0.4) 56%,
+        rgb(140 46 10 / 0.22) 70%,
+        rgb(90 30 8 / 0.09) 84%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 60% 44% at 50% 106%, rgb(194 65 12 / 0.42) 0%, rgb(194 65 12 / 0.18) 50%, transparent 100%);
+  }
+  .hero-veil {
+    background:
+      linear-gradient(100deg, rgb(6 5 4 / 0.9) 0%, rgb(6 5 4 / 0.72) 22%, rgb(6 5 4 / 0.4) 42%, rgb(6 5 4 / 0.12) 60%, transparent 75%),
+      linear-gradient(to top, rgb(6 5 4 / 0.85) 0%, rgb(6 5 4 / 0.4) 3%, rgb(6 5 4 / 0.12) 7%, transparent 12%);
+  }
+  @keyframes light-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-3%, -2%) scale(1.05);
+    }
+  }
+  .hero-layout {
+    display: grid;
+    gap: 2.75rem;
+    padding-top: calc(var(--nav-h) + 48px);
+    padding-bottom: 2.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  }
+
+  /* Static visual: sized to its column via container units */
+  .hero-visual {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 10 / 7.6;
+  }
+  .lt-stage {
+    position: absolute;
+    inset: 0;
+    perspective: 3000px;
+    perspective-origin: 50% 35%;
+    --fit: tan(atan2(100cqw, 1120px));
+    --hinge: 68%;
+  }
+  .lt-glow {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 80%;
+    height: 70%;
+    translate: -50% -50%;
+    transform: translateX(var(--lx));
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(240 111 21 / 0.34), rgb(194 65 12 / 0.18) 55%, transparent);
+    filter: blur(30px);
+    opacity: calc(var(--power) * 0.9);
+    pointer-events: none;
+  }
+
+  /* ---- Laptop geometry (design size 860×540, base 560 deep) ---- */
+  .lt-body {
+    --LW: 860px;
+    --LH: 540px;
+    --BD: 500px;
+    position: absolute;
+    left: 50%;
+    top: var(--hinge);
+    width: var(--LW);
+    height: var(--LH);
+    margin-left: calc(var(--LW) / -2);
+    margin-top: calc(var(--LH) * -1);
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+    /* --tx/--ty: cursor-follow offsets (unitless, set by LaptopHero), scaled by
+       --follow, which fades to 0 once the user starts scrolling the sequence */
+    --fx: calc(var(--tx, 0) * var(--follow, 1));
+    --fy: calc(var(--ty, 0) * var(--follow, 1));
+    transform: translate3d(calc(var(--lx) + var(--fy) * 1.6px), calc(var(--ly) + var(--fx) * -1.2px), 0) scale(calc(var(--fit, 1) * var(--ls)))
+      rotateX(calc(var(--cx) + var(--fx) * 1deg)) rotateY(calc(var(--cy) + var(--fy) * 1deg)) rotateZ(var(--cz));
+  }
+  .lt-base {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: var(--BD);
+    transform-origin: 50% 0;
+    transform: rotateX(90deg);
+    transform-style: preserve-3d;
+  }
+  .lt-deck {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding: 34px 64px 0;
+    border-radius: 6px 6px 10px 10px;
+    background: linear-gradient(180deg, #2c2c31 0%, #232327 55%, #1b1b1f 100%);
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.12),
+      inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+  .lt-keys {
+    display: grid;
+    gap: 7px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: #111113;
+  }
+  .lt-key-row {
+    display: flex;
+    gap: 7px;
+  }
+  .lt-key {
+    flex: 1;
+    height: 30px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #252528, #1a1a1d);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 1px 0 rgb(0 0 0 / 0.5);
+  }
+  .lt-key-wide {
+    flex: 1.9;
+  }
+  .lt-key-space {
+    flex: 6;
+  }
+  .lt-pad {
+    width: 40%;
+    height: 140px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #2a2a2f, #232327);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  .lt-edge {
+    position: absolute;
+    background: linear-gradient(180deg, #2c2c31, #111113);
+  }
+  .lt-edge-front {
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 16px;
+    transform-origin: 50% 0;
+    transform: rotateX(-90deg);
+    border-radius: 0 0 10px 10px;
+  }
+  .lt-edge-left,
+  .lt-edge-right {
+    top: 0;
+    width: 16px;
+    height: 100%;
+    transform-origin: 0 50%;
+    transform: rotateY(90deg);
+  }
+  .lt-edge-left {
+    left: 0;
+  }
+  .lt-edge-right {
+    left: 100%;
+  }
+  .lt-shadow {
+    position: absolute;
+    inset: -4% -6%;
+    transform: translateZ(-60px);
+    border-radius: 40px;
+    background: rgb(0 0 0 / 0.55);
+    filter: blur(36px);
+  }
+
+  .lt-lid {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 100%;
+    transform: translateY(-4px) rotateX(var(--lid));
+    transform-style: preserve-3d;
+  }
+  .lt-lid-front,
+  .lt-lid-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px 22px 8px 8px;
+    backface-visibility: hidden;
+  }
+  .lt-lid-front {
+    padding: 18px 16px 30px;
+    background: #060607;
+    box-shadow:
+      inset 0 0 0 2px #303035,
+      inset 0 0 0 4px #0b0b0d;
+  }
+  .lt-lid-back {
+    display: grid;
+    place-items: center;
+    transform: rotateY(180deg);
+    /* Plain graphite, no coloured light on the shell */
+    background: linear-gradient(160deg, #2f2f34 0%, #26262b 50%, #1f1f23 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 2px 0 rgb(255 255 255 / 0.1);
+  }
+  /* Turned so it reads upright while the lid is closed toward the viewer */
+  .lt-mark {
+    rotate: 180deg;
+    width: 64px;
+    height: auto;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 18px rgb(240 111 21 / 0.35));
+  }
+  .lt-brand {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgb(255 255 255 / 0.55);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .lt-brand svg {
+    width: auto;
+    height: 13px;
+  }
+  .lt-cam {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: #1e1e22;
+  }
+  .lt-display {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #03050c;
+  }
+  .lt-screens {
+    position: absolute;
+    inset: 0;
+  }
+  .lt-off {
+    position: absolute;
+    inset: 0;
+    background: #03050c;
+    opacity: calc(1 - var(--power));
+    pointer-events: none;
+  }
+  .lt-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0) 36%);
+    pointer-events: none;
+  }
+
+  /* ---- Screen states: one shows when static, LaptopHero picks in sequence ---- */
+  .lt-screen {
+    position: absolute;
+    inset: 0;
+    --sp: 1;
+    opacity: 0;
+  }
+  .lt-screen:nth-child(2) {
+    opacity: 1;
+  }
+  .sp-in {
+    --k: clamp(0, calc((var(--sp) - var(--t, 0)) * 10), 1);
+    opacity: var(--k);
+    transform: translateY(calc((1 - var(--k)) * 6px));
+  }
+  .sp-grow {
+    --k: clamp(0, calc((var(--sp) - var(--t, 0)) * var(--rate, 6)), 1);
+    transform: scaleX(var(--k));
+    transform-origin: left;
+  }
+  .sp-grow-y {
+    --k: clamp(0, calc((var(--sp) - var(--t, 0)) * 1.5), 1);
+    transform: scaleY(var(--k));
+    transform-origin: top;
+  }
+  .sp-draw {
+    --k: clamp(0, calc((var(--sp) - var(--t, 0)) * 4), 1);
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--k));
+  }
+  .lt-step {
+    --k: clamp(0, calc((var(--sp) - var(--t, 0)) * 12), 1);
+    --k2: clamp(0, calc((var(--sp) - var(--t, 0) - 0.1) * 12), 1);
+    opacity: calc(0.35 + var(--k) * 0.65);
+  }
+  .lt-step-wait {
+    opacity: calc(1 - var(--k));
+  }
+  .lt-step-run {
+    opacity: calc(var(--k) * (1 - var(--k2)));
+  }
+  .lt-step-done {
+    opacity: var(--k2);
+  }
+  .lt-packet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffb27a;
+    box-shadow: 0 0 8px #f06f15;
+    offset-rotate: 0deg;
+    offset-distance: calc(mod(var(--sp) * 260 + var(--o, 0), 100) * 1%);
+  }
+
+  /* ---- Captions (static: a simple list) ---- */
+  .hero-caps {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .hero-cap {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding-left: 1rem;
+    border-left: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .hero-segs,
+  .lt-eco {
+    display: none;
+  }
+  .hero-strip > div {
+    padding-top: 2rem;
+  }
+
+  /* ---- Ecosystem nodes ---- */
+  .lt-eco-line {
+    fill: none;
+    stroke: rgb(255 154 82 / 0.45);
+    stroke-width: 0.09;
+    stroke-dasharray: 1 1;
+    --k: clamp(0, calc((var(--eco) - var(--t, 0)) * 2.6), 1);
+    stroke-dashoffset: calc(1 - var(--k));
+  }
+  .lt-eco-node {
+    position: absolute;
+    translate: -50% -50%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    background: rgb(18 13 10 / 0.72);
+    backdrop-filter: blur(10px);
+    color: rgb(255 255 255 / 0.88);
+    font-size: 13px;
+    white-space: nowrap;
+    --k: clamp(0, calc((var(--eco) - var(--t, 0) - 0.15) * 3), 1);
+    opacity: var(--k);
+    scale: calc(0.85 + var(--k) * 0.15);
+  }
+  .lt-eco-node i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 10px var(--color-signal);
+  }
+
+  @media (min-width: 640px) {
+    .hero-caps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Desktop with reduced motion: copy beside the open laptop, no pinning */
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .hero-layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      column-gap: 2rem;
+    }
+    .hero-copy {
+      grid-column: span 6;
+    }
+    .hero-visual {
+      grid-column: span 6;
+    }
+    .hero-caps,
+    .hero-strip {
+      grid-column: 1 / -1;
+    }
+    .hero-caps {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  /* ---- Pinned sequence (must match SEQ_QUERY in LaptopHero) ---- */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .hero-frame {
+      height: 100svh;
+      /* Scroll-start pose, so first paint matches progress 0 */
+      --fit: clamp(0.5, min(tan(atan2(100vw, 1512px)), tan(atan2(100svh, 900px))), 1.3);
+      --lx: 25vw;
+      --ly: -26svh;
+      --ls: 0.56;
+      --cx: -50deg;
+      --cy: -8deg;
+      --cz: 0deg;
+      --lid: -90deg;
+      --power: 0;
+    }
+    .hero-layout {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding-top: calc(var(--nav-h) + 24px * var(--fit));
+      padding-bottom: calc(28px * var(--fit));
+    }
+    .hero-copy,
+    .hero-strip {
+      position: relative;
+      z-index: 2;
+      opacity: calc(1 - var(--copy));
+      transform: translateY(calc(var(--copy) * -70px));
+    }
+    .hero-copy {
+      margin-block: auto;
+      max-width: calc(780px * var(--fit));
+    }
+    .hero-title {
+      font-size: calc(76px * var(--fit));
+    }
+    .hero-copy .eyebrow {
+      margin-bottom: calc(24px * var(--fit));
+    }
+    .hero-copy .lede {
+      margin-top: calc(28px * var(--fit));
+      font-size: calc(19px * var(--fit));
+    }
+    .hero-copy .lede + div {
+      margin-top: calc(36px * var(--fit));
+    }
+    .hero-strip > div {
+      padding-top: calc(24px * var(--fit));
+    }
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      container-type: normal;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .lt-stage {
+      --fit: inherit;
+      --hinge: 64%;
+      perspective-origin: 50% 40%;
+    }
+    .lt-glow {
+      width: 60vw;
+      height: 60svh;
+    }
+    .lt-screen:nth-child(2) {
+      opacity: 0;
+    }
+    .hero-caps {
+      position: absolute;
+      left: var(--gutter);
+      bottom: calc(40px * var(--fit));
+      z-index: 2;
+      display: block;
+      width: 20rem;
+      height: 7.5rem;
+    }
+    .hero-cap {
+      position: absolute;
+      left: 0;
+      bottom: 24px;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+    }
+    .hero-segs {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      gap: 6px;
+      opacity: var(--power);
+    }
+    .hero-seg {
+      position: relative;
+      width: 38px;
+      height: 2px;
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.15);
+    }
+    .hero-seg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-signal);
+      transform: scaleX(var(--k, 0));
+      transform-origin: left;
+    }
+    /* Behind the laptop: connectors run into the device, not over the screen */
+    .lt-eco {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
   }
 }
