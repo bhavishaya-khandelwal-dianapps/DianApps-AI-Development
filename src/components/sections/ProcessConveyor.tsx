@@ -27,6 +27,8 @@ export function ProcessConveyor({ count, children }: { count: number; children: 
     const cards = gsap.utils.toArray<HTMLElement>("[data-card]", root);
     const counter = root.querySelector<HTMLElement>("[data-counter]");
     const bar = root.querySelector<HTMLElement>("[data-bar]");
+    const tiles = gsap.utils.toArray<HTMLElement>("[data-tile]", root);
+    const title = root.querySelector<HTMLElement>("#process-title");
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
@@ -43,6 +45,25 @@ export function ProcessConveyor({ count, children }: { count: number; children: 
         root.style.setProperty("--fit", fit.toFixed(4));
       };
       measure();
+
+      // Tiles live everywhere; any tile a visible card (or the headline) covers
+      // fades out, and returns once that space is empty again.
+      const hideCoveredTiles = () => {
+        const M = 14;
+        const blockers: DOMRect[] = [];
+        cards.forEach((c) => {
+          if (parseFloat(c.style.opacity || "1") > 0.08) blockers.push(c.getBoundingClientRect());
+        });
+        if (title) blockers.push(title.getBoundingClientRect());
+        tiles.forEach((t) => {
+          const r = t.getBoundingClientRect();
+          const hit = blockers.some(
+            (b) => r.right > b.left - M && r.left < b.right + M && r.bottom > b.top - M && r.top < b.bottom + M,
+          );
+          if (hit) t.setAttribute("data-hide", "");
+          else t.removeAttribute("data-hide");
+        });
+      };
 
       const layout = (progress: number) => {
         const p = -LEAD_IN + progress * (count - 1 + LEAD_IN + LEAD_OUT);
@@ -84,6 +105,7 @@ export function ProcessConveyor({ count, children }: { count: number; children: 
           card.style.setProperty("--active", clamp(1 - Math.abs(d) * 1.6, 0, 1).toFixed(3));
         });
         root.style.setProperty("--p", progress.toFixed(4));
+        hideCoveredTiles();
         const current = clamp(Math.round(p), 0, count - 1);
         if (counter) counter.textContent = String(current + 1).padStart(2, "0");
         if (bar) bar.style.transform = `scaleX(${progress.toFixed(4)})`;
@@ -112,6 +134,7 @@ export function ProcessConveyor({ count, children }: { count: number; children: 
         cards.forEach((c) => {
           c.style.cssText = "";
         });
+        tiles.forEach((t) => t.removeAttribute("data-hide"));
         root.style.removeProperty("--p");
       };
     });

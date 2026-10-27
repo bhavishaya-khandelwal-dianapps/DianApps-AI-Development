@@ -764,6 +764,15 @@ details.acc summary::-webkit-details-marker {
       0 18px 36px -16px rgb(120 70 30 / 0.22),
       0 4px 10px -4px rgb(11 15 36 / 0.12);
   }
+  .tech-tile {
+    transition:
+      opacity 0.35s var(--ease-expo),
+      scale 0.45s var(--ease-expo);
+  }
+  [data-tile][data-hide] .tech-tile {
+    opacity: 0;
+    scale: 0.6;
+  }
   @keyframes tile-bob {
     0%,
     100% {
