@@ -89,12 +89,15 @@ export function SiteNav() {
     closeTimer.current = window.setTimeout(() => setOpen(null), 160);
   };
 
-  const solid = scrolled || open !== null || pathname !== "/";
+  const solid = scrolled || open !== null || mobile || pathname !== "/";
+  // Over the light home hero (transparent bar) the nav switches to dark ink.
+  const onLight = !solid;
 
   return (
     <header
       ref={navRef}
-      className="fixed inset-x-0 top-0 z-50 text-white"
+      data-tone={onLight ? "light" : "dark"}
+      className="site-nav fixed inset-x-0 top-0 z-50 transition-colors duration-500"
       onPointerLeave={hoverClose}
     >
       <a href="#main" className="sr-only-focusable btn absolute left-4 top-3 z-[60]">
@@ -109,7 +112,7 @@ export function SiteNav() {
       />
       <nav aria-label="Primary" className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
         <Link href="/" aria-label="DianApps home" className="shrink-0" data-nav-in>
-          <Logo />
+          <Logo tone={onLight ? "dark" : "light"} />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -120,7 +123,7 @@ export function SiteNav() {
                 aria-expanded={open === id}
                 aria-controls={`${baseId}-${id}`}
                 onClick={() => setOpen(open === id ? null : id)}
-                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] text-white/85 transition-colors hover:text-white aria-expanded:text-white"
+                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] text-[var(--nav-fg-soft)] transition-colors hover:text-[var(--nav-fg)] aria-expanded:text-[var(--nav-fg)]"
               >
                 {id === "services" ? "Services" : "Industries"}
                 <Chevron className={`transition-transform duration-300 ${open === id ? "rotate-180" : ""}`} />
@@ -131,7 +134,7 @@ export function SiteNav() {
             <li key={l.href} onPointerEnter={() => setOpen(null)} data-nav-in>
               <Link
                 href={l.href}
-                className="rounded-full px-4 py-2 text-[0.95rem] text-white/85 transition-colors hover:text-white"
+                className="rounded-full px-4 py-2 text-[0.95rem] text-[var(--nav-fg-soft)] transition-colors hover:text-[var(--nav-fg)]"
               >
                 {l.label}
               </Link>
@@ -148,7 +151,7 @@ export function SiteNav() {
           </Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--nav-rule)] lg:hidden"
             aria-expanded={mobile}
             aria-controls={`${baseId}-mobile`}
             aria-label={mobile ? "Close menu" : "Open menu"}

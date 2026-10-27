@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 
 /**
- * Hero backdrop: warm black with DianApps orange light rising from the lower
- * right (roughly 70% black / 30% orange). The light drifts slowly and lifts
+ * Hero backdrop: white with DianApps orange light rising from the lower
+ * right (roughly 70% white / 30% orange). The light drifts slowly and lifts
  * as the hero scrolls; in the pinned desktop sequence LaptopHero drives that
  * lift via `--glow` instead.
  */
@@ -31,7 +31,7 @@ export function HeroBackdrop() {
       <div data-blobs className="hero-blobs absolute inset-0">
         <div className="hero-light absolute -inset-[12%] motion-safe:animate-[light-drift_26s_ease-in-out_infinite]" />
       </div>
-      {/* Keep the copy column dark and legible; melt into the next section */}
+      {/* Keep the copy column clean and legible; melt into the next section */}
       <div className="hero-veil absolute inset-0" />
     </div>
   );

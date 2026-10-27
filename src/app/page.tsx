@@ -17,7 +17,6 @@ import { SectionWipe } from "@/components/motion/SectionWipe";
 import { HydrationMark } from "@/components/layout/HydrationMark";
 
 const INK = "#060816";
-const HERO_BLACK = "#060504"; // hero backdrop base, so the wipe continues it seamlessly
 const PAPER = "#f4f2ed";
 
 export default function Home() {
@@ -25,7 +24,6 @@ export default function Home() {
     <>
       <JsonLd />
       <Hero />
-      <SectionWipe from={HERO_BLACK} to={PAPER} />
       <Awards />
       <Services />
       <Industries />

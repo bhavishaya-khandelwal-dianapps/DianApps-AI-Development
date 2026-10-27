@@ -12,7 +12,7 @@ function Row({ logos, hidden = false }: { logos: typeof hero.clients; hidden?: b
             width={c.w}
             height={c.h}
             sizes="160px"
-            className="logo-mono-light w-auto object-contain transition-opacity duration-300 hover:!opacity-100"
+            className="logo-mono-dark w-auto object-contain transition-opacity duration-300 hover:!opacity-100"
             style={{ height: c.oh }}
           />
         </li>
@@ -27,10 +27,10 @@ export function ClientStrip() {
   const logos = hero.clients;
 
   return (
-    <div className="grid items-center gap-8 border-t border-white/12 lg:grid-cols-12">
+    <div className="grid items-center gap-8 border-t border-text/10 lg:grid-cols-12">
       <p className="flex items-baseline gap-4 lg:col-span-3">
-        <span className="text-[clamp(2.4rem,3.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-white">{count}</span>
-        <span className="mono max-w-[11rem] text-[11px] uppercase leading-relaxed tracking-[0.16em] text-white/60">
+        <span className="text-[clamp(2.4rem,3.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-text">{count}</span>
+        <span className="mono max-w-[11rem] text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted">
           Trusted by {rest.join(" ")}
         </span>
       </p>
@@ -45,7 +45,7 @@ export function ClientStrip() {
       <ul className="hidden grid-cols-2 items-center gap-x-10 gap-y-6 motion-reduce:grid sm:grid-cols-4 lg:col-span-9">
         {logos.map((c) => (
           <li key={c.name} className="flex h-10 items-center">
-            <Image src={c.src} alt={c.name} width={c.w} height={c.h} sizes="160px" className="logo-mono-light w-auto object-contain" style={{ height: c.oh }} />
+            <Image src={c.src} alt={c.name} width={c.w} height={c.h} sizes="160px" className="logo-mono-dark w-auto object-contain" style={{ height: c.oh }} />
           </li>
         ))}
       </ul>

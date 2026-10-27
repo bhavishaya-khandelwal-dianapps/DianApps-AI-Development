@@ -22,13 +22,13 @@ const SCREENS = [CodeScreen, DashboardScreen, ApiScreen, AgentsScreen, CloudScre
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="theme-ink grain relative isolate overflow-hidden">
+    <section aria-labelledby="hero-title" className="hero-section theme-paper grain relative isolate overflow-hidden">
       <LaptopHero>
         <HeroBackdrop />
 
         <div className="hero-layout shell">
           <div data-copy className="hero-copy">
-            <p className="eyebrow mb-6 text-white/75">{hero.eyebrow}</p>
+            <p className="eyebrow mb-6 text-muted">{hero.eyebrow}</p>
             <BlurWords as="h1" id="hero-title" play="load" delay={0.15} text={hero.title} className="display hero-title max-w-[15ch]" />
             <p className="lede mt-7 max-w-[34rem]">{hero.sub}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -57,10 +57,10 @@ export function Hero() {
             {heroCapabilities.map((c) => (
               <li key={c.n} data-caption className="hero-cap">
                 <span className="mono text-[11px] tracking-[0.16em] text-signal">
-                  {c.n} <span className="text-white/35">/ 0{heroCapabilities.length}</span>
+                  {c.n} <span className="text-muted/60">/ 0{heroCapabilities.length}</span>
                 </span>
-                <span className="block text-[1.05rem] font-semibold text-white">{c.title}</span>
-                <span className="block text-[0.9rem] leading-relaxed text-white/60">{c.text}</span>
+                <span className="block text-[1.05rem] font-semibold text-text">{c.title}</span>
+                <span className="block text-[0.9rem] leading-relaxed text-muted">{c.text}</span>
               </li>
             ))}
             <li aria-hidden="true" className="hero-segs">
