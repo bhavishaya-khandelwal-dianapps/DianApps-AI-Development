@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+import { setLenis } from "@/lib/lenis";
 
 /**
  * Site-wide motion: Lenis smooth scrolling (skipped for reduced motion) and
@@ -15,6 +16,7 @@ export function MotionProvider() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -29,7 +31,8 @@ export function MotionProvider() {
       const target = hash.length > 1 ? document.querySelector<HTMLElement>(hash) : null;
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -80 });
+      // Tagged so scroll snaps along the way (e.g. the hero exit) stand aside.
+      lenis.scrollTo(target, { offset: -80, userData: { jump: true } });
       history.pushState(null, "", hash);
       // Move focus for keyboard and assistive-tech users.
       target.setAttribute("tabindex", "-1");
@@ -40,6 +43,7 @@ export function MotionProvider() {
     return () => {
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(tick);
+      setLenis(null);
       lenis.destroy();
     };
   }, []);

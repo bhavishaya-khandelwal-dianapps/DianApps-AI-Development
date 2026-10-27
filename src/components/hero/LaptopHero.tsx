@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { getLenis } from "@/lib/lenis";
 
 /** Must match the `.hero-frame` sequence media query in globals.css. */
 export const SEQ_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
@@ -113,8 +114,43 @@ export function LaptopHero({ children }: { children: React.ReactNode }) {
       });
       render(st.progress);
 
+      // Exit snap: once only ~30% of the hero is left on screen, glide on to
+      // the next section instead of making the user scroll through the
+      // transition band. Scrolling back up a little returns to the hero's end.
+      const section = root.closest("section")!;
+      const next = section.parentElement?.querySelector<HTMLElement>("section#awards");
+      const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72;
+      let snapping = false;
+      // Only snap user scrolling headed somewhere inside the band between the
+      // two stops; anchor-link jumps (tagged `jump`) and fast flings pass through.
+      const snapTo = (y: number) => {
+        const lenis = getLenis();
+        if (!lenis || snapping || lenis.userData?.jump) return;
+        const from = lenis.animatedScroll;
+        const lo = Math.min(from, y) - 2;
+        const hi = Math.max(from, y) + 2;
+        if (lenis.targetScroll < lo || lenis.targetScroll > hi) return;
+        snapping = true;
+        lenis.scrollTo(y, { duration: 1.2, lock: true, onComplete: () => (snapping = false) });
+      };
+      const snaps = next
+        ? [
+            ScrollTrigger.create({
+              trigger: section,
+              start: "bottom 30%",
+              onEnter: () => snapTo(next.getBoundingClientRect().top + window.scrollY - navH()),
+            }),
+            ScrollTrigger.create({
+              trigger: next,
+              start: "top 30%",
+              onLeaveBack: () => snapTo(section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight),
+            }),
+          ]
+        : [];
+
       return () => {
         st.kill();
+        snaps.forEach((s) => s.kill());
         SEQ_VARS.forEach((v) => root.style.removeProperty(v));
         delete root.dataset.screen;
         [...screens, ...captions, ...segs, ...copy].forEach((el) => el.removeAttribute("style"));

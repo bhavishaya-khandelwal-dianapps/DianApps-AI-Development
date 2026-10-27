@@ -1425,3 +1425,21 @@ details.acc summary::-webkit-details-marker {
     }
   }
 }
+
+/* Section wipe: band height tracks the viewport, and the section after it
+   starts close to the V tip instead of a full section's padding later */
+@layer components {
+  .section-wipe {
+    height: clamp(180px, 28svh, 320px);
+  }
+  @media (min-width: 1024px) {
+    .section-wipe {
+      height: clamp(240px, 38svh, 420px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .section-wipe + .section {
+      padding-top: clamp(40px, 5svh, 72px);
+    }
+  }
+}

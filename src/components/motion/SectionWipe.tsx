@@ -21,6 +21,8 @@ export function SectionWipe({ from, to }: { from: string; to: string }) {
       const bars = gsap.utils.toArray<HTMLElement>("[data-bar]", root);
       const tl = gsap.timeline({
         defaults: { ease: "power2.inOut" },
+        // The V is still closing while the band is on screen, so the band
+        // never sits there as an empty strip above the next heading.
         scrollTrigger: { trigger: root, start: "top 85%", end: "bottom 15%", scrub: 0.5 },
       });
       bars.forEach((bar, i) => {
@@ -36,11 +38,12 @@ export function SectionWipe({ from, to }: { from: string; to: string }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative flex h-[42svh] flex-col motion-reduce:hidden lg:h-[64svh]"
+      className="section-wipe relative flex flex-col motion-reduce:hidden"
       style={{ background: to }}
     >
+      {/* Bars overlap by 1px so fractional heights never leave hairline seams */}
       {Array.from({ length: BARS }, (_, i) => (
-        <span key={i} data-bar className="block flex-1 origin-center" style={{ background: from }} />
+        <span key={i} data-bar className="-mb-px block flex-1 origin-center last:mb-0" style={{ background: from }} />
       ))}
     </div>
   );
