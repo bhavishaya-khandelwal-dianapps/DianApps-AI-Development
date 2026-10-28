@@ -5,12 +5,13 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Service } from "@/content/home";
 import { ArrowRight } from "@/components/ui/icons";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { previews } from "./ServicePreviews";
+import { ServiceFlow } from "./flows/ServiceFlow";
+import { serviceFlows } from "./flows/serviceFlows";
 
-const CYCLE_MS = 6500;
+const CYCLE_MS = 8500; // long enough for a flow to build and finish its run
 
 /**
- * Service selector + live preview stage. Auto-advances while visible and idle;
+ * Service selector + workflow stage (one n8n-style flow per service). Auto-advances while visible and idle;
  * pauses on hover/focus; never auto-advances under reduced motion.
  */
 export function ServiceIndex({ items }: { items: Service[] }) {
@@ -23,7 +24,6 @@ export function ServiceIndex({ items }: { items: Service[] }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const cur = items[active];
-  const Preview = previews[cur.slug];
   const running = visible && !paused && !reduced;
 
   useEffect(() => {
@@ -160,11 +160,9 @@ export function ServiceIndex({ items }: { items: Service[] }) {
               background: `radial-gradient(70% 70% at 70% 30%, color-mix(in oklab, ${cur.color} 26%, transparent), transparent 70%), radial-gradient(40% 50% at 10% 100%, rgba(240,111,21,0.12), transparent 70%)`,
             }}
           />
-          <div className="grid-lines pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(80%_80%_at_50%_40%,black,transparent)]" />
-          <div className="relative max-[420px]:[zoom:0.5] min-[421px]:max-[767px]:[zoom:0.75]">
-            <div key={cur.slug} className="h-[330px] min-w-[620px] sm:h-[340px]">
-              <Preview />
-            </div>
+          <div className="flow-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(90%_90%_at_50%_50%,black,transparent)]" />
+          <div className="relative">
+            <ServiceFlow key={cur.slug} flow={serviceFlows[cur.slug]} />
           </div>
         </div>
       </div>
