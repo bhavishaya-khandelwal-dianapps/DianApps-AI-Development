@@ -144,6 +144,17 @@ export type Industry = {
   description: string;
   cta: string;
   image: string;
+  /** A DianApps project in this industry (from dianapps.com/portfolio). */
+  caseStudy: IndustryCase;
+};
+
+export type IndustryCase = {
+  name: string;
+  summary: string;
+  href: string;
+  image: string;
+  logo: string;
+  stats: { value: string; label: string }[];
 };
 
 export const industriesIntro = {
@@ -152,65 +163,183 @@ export const industriesIntro = {
 };
 
 const ind = (
-  i: number,
   slug: string,
   name: string,
   heading: string,
   description: string,
   cta: string,
-): Industry => ({
+): Omit<Industry, "caseStudy"> => ({
   slug,
   name,
   heading,
   description,
   cta,
-  image: `/assets/industries/i${String(i).padStart(2, "0")}.jpg`,
+  image: `/assets/industries/${slug}.jpg`,
 });
 
-export const industries: Industry[] = [
-  ind(1, "healthcare", "Healthcare", "Health and Wellness",
+const industryBase = [
+  ind("healthcare", "Healthcare", "Health and Wellness",
     "Build digital health experiences that make it easier for patients to access care, manage their health and stay connected with providers. We account for privacy, data security and requirements such as HIPAA where applicable.",
     "Explore Healthcare"),
-  ind(2, "iot-physical-ai", "IoT & Physical AI", "IoT & Physical AI",
+  ind("iot-physical-ai", "IoT & Physical AI", "IoT & Physical AI",
     "Connect devices, sensors and intelligent systems to bring real-time visibility to physical operations. From equipment monitoring to automated decision-making, we help businesses put connected data to practical use.",
     "Explore IoT & Physical AI"),
-  ind(3, "financial-services", "Financial Services", "Financial Services",
+  ind("financial-services", "Financial Services", "Financial Services",
     "Develop digital solutions for banking, payments, insurance and fintech that make financial services easier to access and manage. Security, fraud prevention and relevant standards such as GLBA and PCI DSS are considered from the start.",
     "Explore Financial Services"),
-  ind(4, "retail-consumer", "Retail & Consumer", "Retail & Consumer",
+  ind("retail-consumer", "Retail & Consumer", "Retail & Consumer",
     "Give customers a more consistent experience across online stores, physical locations and service channels. We help retailers make product discovery easier, personalize interactions and understand what keeps customers coming back.",
     "Explore Retail & Consumer"),
-  ind(5, "e-commerce", "E-Commerce", "E-Commerce",
+  ind("e-commerce", "E-Commerce", "E-Commerce",
     "Make online shopping simpler, from finding the right product to completing a purchase. We build e-commerce experiences that connect product catalogs, payments, order management and customer support without adding friction to the buying journey.",
     "Explore E-Commerce"),
-  ind(6, "travel-hospitality", "Travel & Hospitality", "Travel & Hospitality",
+  ind("travel-hospitality", "Travel & Hospitality", "Travel & Hospitality",
     "Make it easier for travelers to plan trips, manage bookings and get the information they need along the way. From reservation platforms to guest-facing apps, we connect the different parts of the travel and hospitality experience.",
     "Explore Travel & Hospitality"),
-  ind(7, "real-estate-proptech", "Real Estate & PropTech", "Real Estate & PropTech",
+  ind("real-estate-proptech", "Real Estate & PropTech", "Real Estate & PropTech",
     "Help buyers, renters, agents and property managers get more done through connected digital platforms. From property listings and virtual tours to transactions and maintenance, we simplify the tasks involved in managing real estate.",
     "Explore Real Estate & PropTech"),
-  ind(8, "food-delivery", "Food & Delivery", "Food & Delivery",
+  ind("food-delivery", "Food & Delivery", "Food & Delivery",
     "Connect customers, restaurants, delivery partners and operations through a smoother ordering experience. We help businesses manage menus, payments, order tracking and delivery logistics while keeping customers informed at every step.",
     "Explore Food & Delivery"),
-  ind(9, "education", "Education", "Education",
+  ind("education", "Education", "Education",
     "Make learning easier to access and manage with digital platforms built for students, educators and institutions. From online classrooms and course management to assessments and learning resources, we bring essential learning tools into one connected experience.",
     "Explore Education"),
-  ind(10, "sports-fitness", "Sports & Fitness", "Sports & Fitness",
+  ind("sports-fitness", "Sports & Fitness", "Sports & Fitness",
     "Bring athletes, fans, coaches and fitness communities closer through digital experiences built around their needs. From training and performance tracking to fan engagement and membership management, we help sports and fitness businesses keep people involved.",
     "Explore Sports & Fitness"),
-  ind(11, "automotive-ev", "Automotive & EV", "Automotive & EV",
+  ind("automotive-ev", "Automotive & EV", "Automotive & EV",
     "Connect drivers, vehicles, charging networks and service providers through digital mobility solutions. We help businesses improve vehicle connectivity, simplify EV charging and make ownership and maintenance easier to manage.",
     "Explore Automotive & EV"),
-  ind(12, "media-ott", "Media & OTT", "Media & OTT",
+  ind("media-ott", "Media & OTT", "Media & OTT",
     "Give audiences an easier way to discover, stream and enjoy content across devices. We develop media platforms with smooth playback, personalized recommendations, content management and subscription features that encourage viewers to return.",
     "Explore Media & OTT"),
-  ind(13, "enterprise-saas", "Enterprise & SaaS", "Enterprise & SaaS",
+  ind("enterprise-saas", "Enterprise & SaaS", "Enterprise & SaaS",
     "Build software that helps teams manage daily work, connect business systems and make better use of their data. From SaaS products to internal enterprise platforms, we focus on usability, integrations, access control and the ability to scale.",
     "Explore Enterprise & SaaS"),
-  ind(14, "manufacturing-construction", "Manufacturing & Construction", "Manufacturing & Construction",
+  ind("manufacturing-construction", "Manufacturing & Construction", "Manufacturing & Construction",
     "Help teams connect production, equipment, field operations and supply chains through practical digital tools. We develop solutions that improve operational visibility, reduce manual work and help teams make decisions using more reliable, timely information.",
     "Explore Manufacturing & Construction"),
 ];
+
+// One portfolio project per industry, from dianapps.com/portfolio (images
+// and logos copied to /assets/cases). See docs/CONTENT_FLAGS.md.
+const industryCases: Record<string, IndustryCase> = {
+  "healthcare": {
+    name: "PharmAssess",
+    summary: "The Pharmacy App assists pharmacists in treating patients with common ailments, automating the assessment and offering personalized treatment.",
+    href: "https://dianapps.com/pharmassess",
+    image: "/assets/cases/pharmassess.webp",
+    logo: "/assets/cases/pharmassess-logo.svg",
+    stats: [{ value: "60%", label: "Growth in marketplace" }, { value: "Canada", label: "Based" }],
+  },
+  "iot-physical-ai": {
+    name: "Firefly Reliability",
+    summary: "Firefly Reliability enhances equipment performance through advanced filtration, oil analysis and proactive maintenance.",
+    href: "https://dianapps.com/firefly",
+    image: "/assets/cases/firefly.webp",
+    logo: "/assets/cases/firefly-logo.png",
+    stats: [{ value: "20%", label: "Reduced service cost" }, { value: "$5M+", label: "Annual revenue" }],
+  },
+  "financial-services": {
+    name: "Khatabook",
+    summary: "Digital financial management platform that helps millions of businesses manage ledgers, payments, staff and day-to-day financial operations.",
+    href: "https://dianapps.com/khatabook",
+    image: "/assets/cases/khatabook.webp",
+    logo: "/assets/cases/khatabook-logo.png",
+    stats: [{ value: "50M+", label: "Users" }, { value: "81Cr+", label: "Revenue generated" }],
+  },
+  "retail-consumer": {
+    name: "CaratLane",
+    summary: "CaratLane offers 5,000+ timeless jewelry designs, making elegance accessible and affordable for every occasion.",
+    href: "https://dianapps.com/caratlane",
+    image: "/assets/cases/caratlane.webp",
+    logo: "/assets/cases/caratlane-logo.png",
+    stats: [{ value: "883Cr+", label: "Revenue" }, { value: "8M+", label: "Users" }],
+  },
+  "e-commerce": {
+    name: "Tira",
+    summary: "Mobile-first beauty shopping platform offering makeup, skincare, haircare, fragrance and wellness products through a seamless app-led experience.",
+    href: "https://dianapps.com/tira",
+    image: "/assets/cases/tira.webp",
+    logo: "/assets/cases/tira-logo.webp",
+    stats: [{ value: "38%", label: "Higher conversion rate" }, { value: "42%", label: "More repeat purchases" }],
+  },
+  "travel-hospitality": {
+    name: "Love Ya Catering",
+    summary: "A B2B marketplace connecting corporate buyers with Indigenous catering partners through seamless ordering, POS integration and transparent payments.",
+    href: "https://dianapps.com/loveya",
+    image: "/assets/cases/loveya.webp",
+    logo: "/assets/cases/loveya-logo.webp",
+    stats: [{ value: "Australia", label: "Location" }],
+  },
+  "real-estate-proptech": {
+    name: "Housing.com",
+    summary: "A leading Indian proptech platform that helps users discover, evaluate and purchase residential properties across Tier 1 and Tier 2 cities.",
+    href: "https://dianapps.com/housing",
+    image: "/assets/cases/housing.webp",
+    logo: "/assets/cases/housing-logo.webp",
+    stats: [{ value: "20M+", label: "Monthly visitors" }, { value: "46%", label: "Revenue growth" }],
+  },
+  "food-delivery": {
+    name: "Uber Eats",
+    summary: "Global food delivery platform that connects users with local restaurants to order meals through a mobile app or website.",
+    href: "https://dianapps.com/ubereats",
+    image: "/assets/cases/ubereats.webp",
+    logo: "/assets/cases/ubereats-logo.png",
+    stats: [{ value: "45%", label: "Reduced service cost" }, { value: "35%", label: "Boosted retention" }],
+  },
+  "education": {
+    name: "Airblack",
+    summary: "A leading online learning platform in India, empowering individuals to build beauty and makeup businesses through live workshops.",
+    href: "https://dianapps.com/airblack",
+    image: "/assets/cases/airblack.webp",
+    logo: "/assets/cases/airblack-logo.svg",
+    stats: [{ value: "50K+", label: "App downloads" }, { value: "825K+", label: "Growth in revenue" }],
+  },
+  "sports-fitness": {
+    name: "Thousand Greens",
+    summary: "A platform that connects private golf club members from across the world.",
+    href: "https://dianapps.com/thousandgreens",
+    image: "/assets/cases/thousandgreens.webp",
+    logo: "/assets/cases/thousandgreens-logo.png",
+    stats: [{ value: "3600+", label: "Global clubs" }, { value: "12K+", label: "Community members" }],
+  },
+  "automotive-ev": {
+    name: "Ares",
+    summary: "A driver-centric logistics app with logbooks, checklists and fault reporting for fleet efficiency.",
+    href: "https://dianapps.com/ares",
+    image: "/assets/cases/ares.webp",
+    logo: "/assets/cases/ares-logo.webp",
+    stats: [{ value: "$5.8M+", label: "Growth in revenue" }, { value: "1K+", label: "App downloads" }],
+  },
+  "media-ott": {
+    name: "Jumbo",
+    summary: "The world's first no-loss gaming app, where users can win prizes and safely reuse deposits for shopping.",
+    href: "https://dianapps.com/jumbo",
+    image: "/assets/cases/jumbo.webp",
+    logo: "/assets/cases/jumbo-logo.svg",
+    stats: [{ value: "1M+", label: "Active users" }, { value: "10L+", label: "App downloads" }],
+  },
+  "enterprise-saas": {
+    name: "Freshworks",
+    summary: "Freshworks' AI-powered Freshdesk syncs support tickets with Salesforce for seamless IT services and faster resolutions.",
+    href: "https://dianapps.com/freshworks",
+    image: "/assets/cases/freshworks.webp",
+    logo: "/assets/cases/freshworks-logo.png",
+    stats: [{ value: "10B+", label: "Product adoption" }, { value: "$561.7M+", label: "Revenue growth" }],
+  },
+  "manufacturing-construction": {
+    name: "Crowdteria",
+    summary: "Crowdteria streamlines the RFX process, helping vendors reach evaluators and prospects make informed decisions.",
+    href: "https://dianapps.com/crowdteria",
+    image: "/assets/cases/crowdteria.webp",
+    logo: "/assets/cases/crowdteria-logo.svg",
+    stats: [{ value: "10K+", label: "Users" }, { value: "75+", label: "Reviews" }],
+  },
+};
+
+export const industries: Industry[] = industryBase.map((i) => ({ ...i, caseStudy: industryCases[i.slug] }));
 
 export type CaseStudy = {
   slug: string;

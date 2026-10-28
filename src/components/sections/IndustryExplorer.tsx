@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { Industry } from "@/content/home";
-import { ArrowRight } from "@/components/ui/icons";
+import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 
 export function IndustryExplorer({ items }: { items: Industry[] }) {
   const [active, setActive] = useState(0);
@@ -12,6 +12,7 @@ export function IndustryExplorer({ items }: { items: Industry[] }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const cur = items[active];
+  const cs = cur.caseStudy;
 
   const select = (i: number, focus = false) => {
     const n = (i + items.length) % items.length;
@@ -91,18 +92,20 @@ export function IndustryExplorer({ items }: { items: Industry[] }) {
         tabIndex={0}
         className="lg:col-span-7 lg:sticky lg:top-[calc(var(--nav-h)+32px)] lg:self-start"
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-navy sm:aspect-[16/10]">
+        {/* Desktop: image height follows the viewport so the whole sticky panel,
+            case study included, fits on screen */}
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-navy sm:aspect-[16/10] lg:aspect-auto lg:h-[clamp(200px,33svh,420px)]">
           <Image
             key={cur.image}
             src={cur.image}
             alt=""
             fill
             sizes="(min-width: 1024px) 55vw, 100vw"
-            className="animate-[industry-in_0.9s_var(--ease-expo)_both] object-cover [filter:grayscale(1)_contrast(1.15)_brightness(1.05)]"
+            className="animate-[industry-in_0.9s_var(--ease-expo)_both] object-cover"
           />
-          {/* Duotone wash keeps supplied imagery inside the brand palette */}
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(160deg,#1e3a8a_0%,#2c52be_55%,#0c1130_100%)] mix-blend-color" />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+          {/* Natural colour; a dark fade at the bottom keeps the title legible */}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/35 to-transparent" />
           <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
             <span className="h-2.5 w-2.5 bg-signal" />
             <span className="mono text-[11px] uppercase tracking-[0.16em] text-white/80">
@@ -113,15 +116,47 @@ export function IndustryExplorer({ items }: { items: Industry[] }) {
             {cur.heading}
           </p>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
-          <p key={cur.slug} className="max-w-[38rem] animate-[industry-in_0.8s_var(--ease-expo)_both] text-lg leading-relaxed text-text/80">
+        <div className="mt-8 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end lg:mt-6 lg:grid-cols-1 lg:gap-3">
+          <p key={cur.slug} className="max-w-[38rem] animate-[industry-in_0.8s_var(--ease-expo)_both] text-lg leading-relaxed text-text/80 lg:max-w-none lg:text-base">
             {cur.description}
           </p>
-          <Link href={`/industries/${cur.slug}`} className="link-arrow whitespace-nowrap text-text">
+          <Link href={`/industries/${cur.slug}`} className="link-arrow w-fit whitespace-nowrap text-text">
             {cur.cta}
             <ArrowRight size={14} />
           </Link>
         </div>
+
+        {/* A project we shipped in this industry; opens the case study on dianapps.com */}
+        <a
+          key={`case-${cur.slug}`}
+          href={cs.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${cs.name} case study (opens in a new tab)`}
+          className="group mt-8 grid lg:mt-6 animate-[industry-in_0.8s_var(--ease-expo)_both] grid-cols-[104px_1fr] gap-4 rounded-[18px] border border-[var(--rule)] bg-white/75 p-3 transition-[border-color,box-shadow,transform] duration-500 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-text/20 hover:shadow-[0_24px_50px_-28px_rgba(11,15,36,0.45)] sm:grid-cols-[176px_1fr] sm:gap-6 sm:p-4"
+        >
+          <span className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-ink/5">
+            <Image src={cs.image} alt="" fill sizes="(min-width: 640px) 176px, 104px" className="object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-105" />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="flex items-center justify-between gap-3">
+              <span className="mono text-[10.5px] uppercase tracking-[0.16em] text-muted">Case study</span>
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-[var(--rule)] text-text transition-colors duration-300 group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+                <ArrowUpRight size={13} />
+              </span>
+            </span>
+            <Image src={cs.logo} alt={cs.name} width={160} height={40} className="mt-1 h-6 w-auto max-w-[150px] self-start object-contain object-left sm:h-7" />
+            <span className="mt-2 hidden text-[0.92rem] leading-snug text-text/75 sm:line-clamp-2">{cs.summary}</span>
+            <span className="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-3">
+              {cs.stats.map((st) => (
+                <span key={st.label} className="flex items-baseline gap-1.5">
+                  <span className="text-lg font-semibold tracking-[-0.02em] text-text sm:text-xl">{st.value}</span>
+                  <span className="text-xs text-muted">{st.label}</span>
+                </span>
+              ))}
+            </span>
+          </span>
+        </a>
       </div>
     </div>
   );

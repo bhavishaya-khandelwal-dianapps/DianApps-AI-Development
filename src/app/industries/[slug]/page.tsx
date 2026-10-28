@@ -38,8 +38,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       <section className="theme-paper section" aria-labelledby="more-title">
         <div className="shell">
           <div className="relative mb-20 aspect-[21/9] overflow-hidden rounded-[24px] bg-navy">
-            <Image src={s.image} alt="" fill sizes="100vw" className="object-cover [filter:grayscale(1)_contrast(1.15)]" priority />
-            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(160deg,#1e3a8a,#2c52be_55%,#0c1130)] mix-blend-color" />
+            <Image src={s.image} alt="" fill sizes="100vw" className="object-cover" priority />
           </div>
           <h2 id="more-title" className="eyebrow mb-6 text-muted">
             Other industries
