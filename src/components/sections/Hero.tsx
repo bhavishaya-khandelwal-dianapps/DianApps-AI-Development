@@ -1,24 +1,25 @@
-import { hero, heroCapabilities } from "@/content/home";
+import { hero, heroChapters } from "@/content/home";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroBackdrop } from "@/components/hero/HeroBackdrop";
 import { LaptopHero } from "@/components/hero/LaptopHero";
 import { Laptop } from "@/components/hero/Laptop";
-import { EcosystemNodes } from "@/components/hero/EcosystemNodes";
 import { CodeScreen } from "@/components/hero/screens/CodeScreen";
 import { DashboardScreen } from "@/components/hero/screens/DashboardScreen";
 import { ApiScreen } from "@/components/hero/screens/ApiScreen";
 import { AgentsScreen } from "@/components/hero/screens/AgentsScreen";
-import { CloudScreen } from "@/components/hero/screens/CloudScreen";
+import { EcosystemScreen } from "@/components/hero/screens/EcosystemScreen";
 import { ClientStrip } from "./ClientStrip";
 import { BlurWords } from "@/components/motion/BlurWords";
 
-const SCREENS = [CodeScreen, DashboardScreen, ApiScreen, AgentsScreen, CloudScreen];
+const SCREENS = [CodeScreen, DashboardScreen, ApiScreen, AgentsScreen, EcosystemScreen];
 
 /**
- * Hero. Desktop (motion allowed): a pinned sequence where a closed laptop
- * slides in, opens, and walks through five engineering screens before the
- * ecosystem around it connects (LaptopHero). Otherwise: copy, then the open
- * laptop showing the product dashboard, then the capability list.
+ * Hero. On load the closed laptop rises in beside the headline and opens by
+ * itself. Desktop (motion allowed): scrolling then moves it to the centre and
+ * walks through four engineering screens, each titled by a two-word chapter
+ * split around the laptop (LaptopHero). The ecosystem screen shows only as
+ * the laptop opens. Otherwise: copy, then the laptop opening to
+ * the ecosystem screen.
  */
 export function Hero() {
   return (
@@ -52,20 +53,30 @@ export function Hero() {
             </div>
           </div>
 
-          {/* What each screen shows; one at a time in the sequence, a list otherwise */}
-          <ol className="hero-caps">
-            {heroCapabilities.map((c) => (
-              <li key={c.n} data-caption className="hero-cap">
-                <span className="mono text-[11px] tracking-[0.16em] text-signal">
-                  {c.n} <span className="text-muted/60">/ 0{heroCapabilities.length}</span>
+          {/* Chapter titles for the four engineering screens: the first word
+              left of the laptop, the second right of it, the line beneath.
+              Desktop sequence only. */}
+          <ol className="hero-chapters">
+            {heroChapters.map((c) => (
+              <li
+                key={c.left + c.right}
+                data-chapter
+                className="hero-chapter"
+                // Longest word (plus the full stop) sets the pair's type size
+                style={{ "--len": Math.max(c.left.length, c.right.length + 1) } as React.CSSProperties}
+              >
+                <span className="hero-word hero-word-l">
+                  <span>{c.left}</span>
+                </span>{" "}
+                <span className="hero-word hero-word-r">
+                  <span>{c.right}</span>
                 </span>
-                <span className="block text-[1.05rem] font-semibold text-text">{c.title}</span>
-                <span className="block text-[0.9rem] leading-relaxed text-muted">{c.text}</span>
+                <span className="hero-chapter-text">{c.text}</span>
               </li>
             ))}
             <li aria-hidden="true" className="hero-segs">
-              {heroCapabilities.map((c) => (
-                <span key={c.n} data-seg className="hero-seg" />
+              {heroChapters.map((c) => (
+                <span key={c.left + c.right} data-seg className="hero-seg" />
               ))}
             </li>
           </ol>
@@ -74,8 +85,6 @@ export function Hero() {
             <ClientStrip />
           </div>
         </div>
-
-        <EcosystemNodes />
       </LaptopHero>
     </section>
   );

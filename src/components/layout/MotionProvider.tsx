@@ -15,7 +15,9 @@ export function MotionProvider() {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    // Continuous lerp smoothing (not a fixed-duration glide per wheel tick),
+    // so successive ticks blend into one motion; slightly damped wheel
+    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
     setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

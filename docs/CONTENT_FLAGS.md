@@ -54,4 +54,4 @@ Source: `DianApps Homepage.docx`. Nothing below was silently changed. Each item 
 
 | # | Item | Current handling |
 |---|---|---|
-| 24 | **Hero laptop captions** ("Software development", "Product engineering", "Backend architecture", "AI engineering", "Cloud engineering" and their one-line descriptions) | New supporting copy, not in the doc. Written as capability descriptions only, with no figures or client claims. The laptop screens show illustrative demo UI (`app.yourproduct.com`, sample metrics), not real customer systems. |
+| 24 | **Hero laptop chapters and ecosystem screen** (chapter titles "Software Development", "Product Engineering", "Backend Architecture", "AI Engineering" and their one-line descriptions; the ecosystem screen's "Web Apps", "Mobile Apps", "Data & Analytics", "AI Agents", "APIs & Services", "Cloud" and status lines) | New supporting copy, not in the doc. Capability descriptions only, with no figures or client claims. The laptop screens show illustrative demo UI (`app.yourproduct.com`, sample metrics, regions and latency), not real customer systems. |

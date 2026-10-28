@@ -28,15 +28,27 @@ export type Service = {
   color: string;
 };
 
-// Captions for the hero laptop's screen states. The screens show
-// representative demo UI only (see docs/CONTENT_FLAGS.md).
-export const heroCapabilities = [
-  { n: "01", title: "Software development", text: "Code, reviews and tests in one continuous flow." },
-  { n: "02", title: "Product engineering", text: "Web and mobile products your teams run on every day." },
-  { n: "03", title: "Backend architecture", text: "APIs, services and data built to scale." },
-  { n: "04", title: "AI engineering", text: "Agents that carry real workflows end to end." },
-  { n: "05", title: "Cloud engineering", text: "Infrastructure and releases that ship safely." },
+// Hero scroll chapters, one per laptop screen (code, dashboard, APIs,
+// agents). Each title splits around the laptop: `left` | `right`.
+export const heroChapters = [
+  { left: "Software", right: "Development", text: "Code, reviews and tests in one continuous flow." },
+  { left: "Product", right: "Engineering", text: "Web and mobile products your teams run on every day." },
+  { left: "Backend", right: "Architecture", text: "APIs, services and data built to scale." },
+  { left: "AI", right: "Engineering", text: "Agents that carry real workflows end to end." },
 ];
+
+// The six capabilities on the hero laptop's final ecosystem screen. Status
+// lines are illustrative demo UI (see docs/CONTENT_FLAGS.md).
+export const heroEcosystem = [
+  { id: "web", label: "Web Apps", status: "app.yourproduct.com" },
+  { id: "mobile", label: "Mobile Apps", status: "iOS · Android" },
+  { id: "data", label: "Data & Analytics", status: "Live dashboards" },
+  { id: "ai", label: "AI Agents", status: "3 agents running" },
+  { id: "api", label: "APIs & Services", status: "p95 · 84 ms" },
+  { id: "cloud", label: "Cloud", status: "3 regions healthy" },
+] as const;
+
+export type HeroEcosystemId = (typeof heroEcosystem)[number]["id"];
 
 export const servicesIntro = {
   title: "Technology That Turns Ambition Into Advantage",
