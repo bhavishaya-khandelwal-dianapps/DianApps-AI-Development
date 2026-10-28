@@ -11,7 +11,7 @@ export function EnterpriseAI() {
         style={{ background: "radial-gradient(50% 50% at 25% 50%, rgba(44,82,190,0.28), transparent 70%)" }}
       />
       <div className="shell relative">
-        <div className="mb-14 grid gap-8 lg:mb-16 lg:grid-cols-12">
+        <div className="mb-[var(--head-gap)] grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow mb-6 text-white/60">Enterprise AI</p>
             <h2 id="eai-title" className="h2">
@@ -27,7 +27,7 @@ export function EnterpriseAI() {
 
         <ul
           aria-label="Technology partners"
-          className="mt-20 flex flex-wrap items-center justify-center gap-x-12 gap-y-8 border-t border-white/10 pt-10 lg:justify-between"
+          className="mt-[var(--block-gap)] flex flex-wrap items-center justify-center gap-x-12 gap-y-8 border-t border-white/10 pt-10 lg:justify-between"
           data-reveal
         >
           {enterpriseAi.strip.map((p) => (

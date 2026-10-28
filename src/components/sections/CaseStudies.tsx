@@ -103,7 +103,7 @@ export function CaseStudies() {
           ))}
         </CaseStack>
 
-        <aside aria-labelledby="work-cta" className="mt-20 grid gap-10 border-t border-white/12 pt-12 lg:mt-28 lg:grid-cols-12" data-reveal>
+        <aside aria-labelledby="work-cta" className="mt-[var(--block-gap)] grid gap-10 border-t border-white/12 pt-12 lg:grid-cols-12" data-reveal>
           <h3 id="work-cta" className="h3 !text-[clamp(1.75rem,3vw,2.75rem)] lg:col-span-6">
             {workCta.title}
           </h3>

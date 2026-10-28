@@ -4,7 +4,7 @@ export function Why() {
   return (
     <section id="why" aria-labelledby="why-title" className="theme-paper section border-t border-[var(--rule)] bg-paper-2">
       <div className="shell">
-        <div className="mb-16 grid gap-8 lg:grid-cols-12">
+        <div className="mb-[var(--head-gap)] grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6" data-reveal>
             <p className="eyebrow mb-6 text-muted">About DianApps</p>
             <h2 id="why-title" className="h2">

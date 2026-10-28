@@ -8,12 +8,12 @@ const HEIGHTS = [120, 180, 250, 330];
 
 export function TrackRecord() {
   return (
-    <section aria-labelledby="metrics-title" className="theme-blue section relative overflow-hidden !py-[clamp(80px,10vw,140px)]">
+    <section aria-labelledby="metrics-title" className="theme-blue section relative overflow-hidden !py-[clamp(64px,min(8vw,11svh),128px)]">
       <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="shell relative">
         <BlurWords as="h2" id="metrics-title" text={metrics.title} className="h2 max-w-[18ch]" />
 
-        <dl className="mt-16 grid grid-cols-2 items-end gap-x-6 gap-y-14 lg:mt-20 lg:grid-cols-4 lg:gap-x-8">
+        <dl className="mt-[var(--head-gap)] grid grid-cols-2 items-end gap-x-6 gap-y-14 lg:grid-cols-4 lg:gap-x-8">
           {metrics.items.map((m, i) => {
             const unit = m.suffix.replace("+", "").trim();
             return (

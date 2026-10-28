@@ -6,7 +6,7 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="theme-ink section">
       <div className="shell">
-        <div className="mb-14 grid gap-8 lg:mb-20 lg:grid-cols-12">
+        <div className="mb-[var(--head-gap)] grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow mb-6 text-white/60">Core services · 08</p>
             <h2 id="services-title" className="h2">
@@ -24,7 +24,7 @@ export function Services() {
 
         <aside
           aria-labelledby="services-cta"
-          className="mt-24 grid gap-10 border-t border-white/12 pt-12 lg:mt-32 lg:grid-cols-12"
+          className="mt-[var(--block-gap)] grid gap-10 border-t border-white/12 pt-12 lg:grid-cols-12"
           data-reveal
         >
           <h3 id="services-cta" className="h3 !text-[clamp(1.75rem,3vw,2.75rem)] lg:col-span-6">

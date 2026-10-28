@@ -27,7 +27,12 @@
 :root {
   --gutter: clamp(16px, 4vw, 56px);
   --maxw: 1360px;
-  --section-y: clamp(96px, 13vw, 184px);
+  /* Section padding follows the smaller of width and height, so wide but
+     short screens don't get huge gaps between sections */
+  --section-y: clamp(64px, min(9vw, 12svh), 152px);
+  /* Heading → content, and content → closing block, inside a section */
+  --head-gap: clamp(40px, min(5vw, 8svh), 80px);
+  --block-gap: clamp(56px, min(7vw, 11svh), 128px);
   --nav-h: 72px;
   color-scheme: light;
 }

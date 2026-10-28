@@ -39,7 +39,7 @@ export function Awards() {
         }}
       />
       <div className="shell relative">
-        <div className="mb-14 grid gap-8 lg:mb-20 lg:grid-cols-12">
+        <div className="mb-[var(--head-gap)] grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow mb-6 text-muted">Awards & recognition</p>
             <h2 id="awards-title" className="h2">
@@ -49,7 +49,8 @@ export function Awards() {
           <div className="flex items-end gap-6 self-end lg:col-span-5" data-reveal>
             <p className="flex items-start text-[clamp(4.5rem,8vw,7.5rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-blue">
               <CountUp value={awards.list.length} />
-              <span className="ml-1 mt-2 h-4 w-4 bg-signal" aria-hidden="true" />
+              {/* Raised like an exponent, where the orange square used to sit */}
+              <span className="ml-1 text-[0.42em] font-medium leading-none text-signal">+</span>
             </p>
             <p className="lede max-w-[22rem] pb-1">{awards.sub}</p>
           </div>
@@ -65,11 +66,11 @@ export function Awards() {
           <li key={a}>{a}</li>
         ))}
       </ol>
-      <div aria-hidden="true" className="relative mt-16 space-y-3 motion-reduce:hidden lg:mt-24">
+      <div aria-hidden="true" className="relative mt-[var(--head-gap)] space-y-3 motion-reduce:hidden">
         <MarqueeRow items={awards.list.slice(0, half)} />
         <MarqueeRow items={awards.list.slice(half)} reverse />
       </div>
-      <ul aria-hidden="true" className="shell relative mt-16 hidden flex-wrap gap-3 motion-reduce:flex">
+      <ul aria-hidden="true" className="shell relative mt-[var(--head-gap)] hidden flex-wrap gap-3 motion-reduce:flex">
         {awards.list.map((a) => (
           <li key={a} className="flex items-center gap-3 rounded-full border border-[var(--rule)] bg-white/70 px-5 py-3 font-medium">
             <span className="h-2 w-2 bg-signal" />

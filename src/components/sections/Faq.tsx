@@ -5,7 +5,7 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="theme-paper section">
       <div className="shell">
-        <div className="mb-14" data-reveal>
+        <div className="mb-[var(--head-gap)]" data-reveal>
           <p className="eyebrow mb-6 text-muted">FAQs</p>
           <h2 id="faq-title" className="h2">
             {faqs.title}
