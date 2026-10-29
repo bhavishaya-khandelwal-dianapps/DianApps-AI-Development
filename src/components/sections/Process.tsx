@@ -1,6 +1,10 @@
 import { processIntro, processSteps } from "@/content/home";
-import { ConveyorSection } from "./ConveyorSection";
+import { ProcessWorkflow } from "./ProcessWorkflow";
 
 export function Process() {
-  return <ConveyorSection id="process" eyebrow="Our process · 06 stages" title={processIntro.title} sub={processIntro.sub} items={processSteps} />;
+  return (
+    <section id="process" aria-labelledby="process-title" className="process-section relative text-text">
+      <ProcessWorkflow title={processIntro.title} sub={processIntro.sub} steps={processSteps} />
+    </section>
+  );
 }
