@@ -593,12 +593,12 @@ export const why = {
   title: "Why DianApps",
   sub: "We understand what needs to be built, making the right technical decisions early and creating something that keeps working when users, data, teams and business requirements change.",
   items: [
-    { title: "AI That Starts With the Problem", text: "We do not add AI because a project needs an AI label. We identify where intelligence can improve a product, automate a workflow, support a decision or create a better customer experience, then build around that use case." },
-    { title: "Product Thinking, Not Just Development", text: "We look at users, workflows, business rules and technical constraints together, helping products make sense outside the development environment too." },
+    { title: "AI That Starts With the Problem", text: "We identify where intelligence can improve a product, automate a workflow, support a decision or create a better customer experience, then build around that." },
+    { title: "Product Thinking", text: "We look at users, workflows, business rules and technical constraints together, helping products make sense outside the development environment too." },
     { title: "Built for Production", text: "Architecture, security, testing, data and infrastructure matter as much as the feature itself. We design for real users and real workloads not a polished demo." },
     { title: "One Partner Across the Stack", text: "AI, mobile, web, cloud, data, Salesforce and custom software can work together under one engineering partner when the product needs them to." },
-    { title: "Clear Delivery From Day One", text: "Discovery, architecture, design, development and deployment follow a visible structure so you know what is being built and why." },
-    { title: "Support After Launch", text: "Launch is one milestone not the finish line. We continue with maintenance, optimization, modernization, new features and engineering support." },
+    { title: "Clear Delivery From Day One", text: "Discovery, architecture, design, development and deployment follow a visible structure so you know and stay updated on what is being built and why." },
+    { title: "Support After Launch", text: "Launch is one milestone not the finish line and so we continue with maintenance, optimization, modernization, new features and engineering support post production." },
   ],
 };
 

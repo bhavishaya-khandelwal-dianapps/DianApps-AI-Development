@@ -817,6 +817,12 @@ details.acc summary::-webkit-details-marker {
   [data-mode="conveyor"] .process-intro-sub {
     display: none;
   }
+  [data-mode="conveyor"] .has-sub .process-intro-sub {
+    display: block;
+    max-width: calc(640px * var(--fit, 1));
+    margin-top: calc(16px * var(--fit, 1));
+    font-size: calc(18px * var(--fit, 1));
+  }
   /* Headline scales with the same viewport fit as the cards */
   [data-mode="conveyor"] .process-head {
     padding-top: calc(var(--nav-h) + 40px * var(--fit, 1));

@@ -28,7 +28,7 @@ export function ProcessConveyor({ count, children }: { count: number; children: 
     const counter = root.querySelector<HTMLElement>("[data-counter]");
     const bar = root.querySelector<HTMLElement>("[data-bar]");
     const tiles = gsap.utils.toArray<HTMLElement>("[data-tile]", root);
-    const title = root.querySelector<HTMLElement>("#process-title");
+    const heads = gsap.utils.toArray<HTMLElement>("[data-conveyor-title]", root);
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
@@ -54,7 +54,7 @@ export function ProcessConveyor({ count, children }: { count: number; children: 
         cards.forEach((c) => {
           if (parseFloat(c.style.opacity || "1") > 0.08) blockers.push(c.getBoundingClientRect());
         });
-        if (title) blockers.push(title.getBoundingClientRect());
+        heads.forEach((h) => h.offsetParent && blockers.push(h.getBoundingClientRect()));
         tiles.forEach((t) => {
           const r = t.getBoundingClientRect();
           const hit = blockers.some(
