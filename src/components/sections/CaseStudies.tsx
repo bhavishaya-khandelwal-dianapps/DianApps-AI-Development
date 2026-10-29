@@ -6,16 +6,13 @@ import { ArrowRight } from "@/components/ui/icons";
 import { CaseStack } from "./CaseStack";
 import { CaseIntro } from "./CaseIntro";
 
+const FRAME = 16 / 10; // shared frame ratio for every case image
+
 export function CaseStudies() {
   return (
     <section id="work" aria-labelledby="work-title" className="theme-ink grain section">
-      <CaseIntro
-        eyebrow="Selected work · 03"
-        title={workIntro.title}
-        sub={workIntro.sub}
-        image={{ src: caseStudies[0].image.src, alt: caseStudies[0].image.alt }}
-      />
-      <div className="shell mt-14 lg:motion-safe:-mt-[40svh]">
+      <CaseIntro eyebrow="Selected work · 03" title={workIntro.title} sub={workIntro.sub} />
+      <div className="shell mt-[clamp(8px,2vw,32px)]">
         <CaseStack>
           {caseStudies.map((c, i) => (
             <article
@@ -79,22 +76,26 @@ export function CaseStudies() {
                   <div
                     data-tilt
                     className="relative w-full max-w-full overflow-hidden rounded-[18px] border border-white/10 bg-ink shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)] [transform:rotateY(-6deg)_rotateX(4deg)] [transform-style:preserve-3d] lg:max-h-full"
-                    style={{ width: `min(100%, calc((100svh - var(--nav-h) - 220px) * ${c.image.w / c.image.h}))` }}
+                    style={{ width: `min(100%, calc((100svh - var(--nav-h) - 220px) * ${FRAME}))` }}
                   >
                     <div className="flex h-8 items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-4" aria-hidden="true">
                       <span className="h-2 w-2 rounded-full bg-white/20" />
                       <span className="h-2 w-2 rounded-full bg-white/20" />
                       <span className="h-2 w-2 rounded-full bg-white/20" />
                     </div>
-                    {/* Frame takes the image's own aspect ratio, so nothing is cropped */}
-                    <div className="relative w-full" style={{ aspectRatio: `${c.image.w} / ${c.image.h}` }}>
-                      <Image
-                        src={c.image.src}
-                        alt={c.image.alt}
-                        fill
-                        sizes="(min-width: 1024px) 55vw, 100vw"
-                        className="object-contain"
-                      />
+                    {/* Every case uses the same frame; the whole image fits inside it
+                        (nothing cropped) on a background matching its edges */}
+                    <div className="relative w-full" style={{ aspectRatio: FRAME, background: c.image.bg ?? "#000" }}>
+                      <div
+                        className="absolute inset-0 m-auto max-h-full max-w-full overflow-hidden"
+                        style={{
+                          aspectRatio: `${c.image.w} / ${c.image.h}`,
+                          [c.image.w / c.image.h >= FRAME ? "width" : "height"]: "100%",
+                          borderRadius: c.image.r,
+                        }}
+                      >
+                        <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                      </div>
                     </div>
                   </div>
                 </div>

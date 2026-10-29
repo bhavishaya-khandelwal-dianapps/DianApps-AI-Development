@@ -184,9 +184,9 @@ body {
   isolation: isolate;
   overflow: hidden;
   transition:
-    transform 0.45s var(--ease-expo),
-    box-shadow 0.45s var(--ease-expo),
-    color 0.3s;
+    transform 0.5s var(--ease-expo),
+    box-shadow 0.6s var(--ease-expo),
+    color 0.55s var(--ease-expo);
 }
 .btn::after {
   content: "";
@@ -195,7 +195,7 @@ body {
   z-index: -1;
   background: #fff;
   transform: translateY(101%);
-  transition: transform 0.5s var(--ease-expo);
+  transition: transform 0.65s var(--ease-expo);
 }
 .btn:hover {
   color: var(--color-text);
@@ -214,12 +214,26 @@ body {
   height: 28px;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.18);
-  transition: transform 0.45s var(--ease-expo), background 0.3s;
+  transition:
+    transform 0.6s var(--ease-expo),
+    background 0.55s var(--ease-expo),
+    color 0.55s var(--ease-expo);
 }
 .btn:hover .btn-arrow {
   transform: rotate(-45deg);
   background: var(--color-signal);
   color: #fff;
+}
+/* Compact size */
+.btn.btn-sm {
+  min-height: 44px;
+  gap: 0.7rem;
+  padding: 0 0.6rem 0 1.25rem;
+  font-size: 0.92rem;
+}
+.btn.btn-sm .btn-arrow {
+  width: 26px;
+  height: 26px;
 }
 .btn[disabled] {
   opacity: 0.55;
@@ -2170,5 +2184,21 @@ details.acc summary::-webkit-details-marker {
       animation: none !important;
       transition-duration: 0.01s !important;
     }
+  }
+}
+
+/* Work intro horizon (HorizonArc SVG): sits behind the heading, its lowest
+   point just under the button */
+@layer components {
+  .work-arc {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(24px, 4vw, 64px);
+    z-index: -1;
+    width: min(94%, 1400px);
+    min-width: 760px;
+    height: auto;
+    translate: -50% 0;
+    pointer-events: none;
   }
 }

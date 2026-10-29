@@ -349,7 +349,8 @@ export type CaseStudy = {
   solution: string;
   results: { value: string; label: string }[];
   meta?: string;
-  image: { src: string; w: number; h: number; alt: string };
+  /** `bg` fills the shared frame around the image (matches its edges); `r` rounds its own corners */
+  image: { src: string; w: number; h: number; alt: string; bg?: string; r?: string };
   accent: string;
 };
 
@@ -372,7 +373,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "$3.1M", label: "per year in Revenue" },
       { value: "$100M", label: "Current Valuation" },
     ],
-    image: { src: "/assets/work/orby-shot.jpg", w: 1400, h: 637, alt: "Orby website hero: “What will you do with your time back?”" },
+    image: { src: "/assets/work/orby-shot.jpg", w: 1400, h: 637, bg: "#000000", alt: "Orby website hero: “What will you do with your time back?”" },
     accent: "#F06F15",
   },
   {
@@ -388,7 +389,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "80%+", label: "Profile Completion Rate" },
       { value: "3X", label: "Higher Match Relevance" },
     ],
-    image: { src: "/assets/work/glagia.jpg", w: 1200, h: 693, alt: "Glagia brand visual with profile prompts such as “Showcase all your sides.”" },
+    image: { src: "/assets/work/glagia.jpg", w: 1200, h: 693, bg: "linear-gradient(90deg, #fef5f6, #dfedf6)", alt: "Glagia brand visual with profile prompts such as “Showcase all your sides.”" },
     accent: "#E0457B",
   },
   {
@@ -405,7 +406,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     // Supplied as a third "result"; presented as client location instead (flagged).
     meta: "Miami, Florida, US",
-    image: { src: "/assets/work/hirenetix.jpg", w: 1200, h: 1200, alt: "HireNetix AI product visual showing a customizable career page and hiring workflow panel" },
+    image: { src: "/assets/work/hirenetix.jpg", w: 1200, h: 1200, bg: "linear-gradient(90deg, #ffffff, #e5e7ff)", r: "4%", alt: "HireNetix AI product visual showing a customizable career page and hiring workflow panel" },
     accent: "#4F5BFF",
   },
 ];
