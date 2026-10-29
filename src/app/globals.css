@@ -2080,3 +2080,95 @@ details.acc summary::-webkit-details-marker {
     background-size: 20px 20px;
   }
 }
+
+/* Industry chips: arcade-style pressable buttons with a coloured ledge, a
+   fixed per-chip tilt (--r) and an orange, level, bouncing active state */
+@layer components {
+  .ichip {
+    --ledge: var(--color-signal);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 7px 15px;
+    border: 1.5px solid var(--color-signal);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-signal);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+    white-space: nowrap;
+    rotate: var(--r, 0deg);
+    box-shadow:
+      0 4px 0 var(--ledge),
+      0 10px 18px -10px rgb(180 80 12 / 0.35);
+    transition:
+      rotate 0.4s var(--ease-expo),
+      translate 0.25s var(--ease-expo),
+      box-shadow 0.25s ease,
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+  .ichip.is-big {
+    padding: 9px 18px;
+    font-size: 0.86rem;
+  }
+  .ichip:hover {
+    rotate: 0deg;
+    translate: 0 -3px;
+    box-shadow:
+      0 7px 0 var(--ledge),
+      0 16px 22px -12px rgb(180 80 12 / 0.7);
+  }
+  .ichip:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--ledge);
+  }
+  .ichip:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+  }
+  .ichip.is-on {
+    --ledge: #b4500c;
+    rotate: 0deg;
+    background: var(--color-signal);
+    color: #fff;
+    animation: ichip-pop 0.45s var(--ease-expo);
+  }
+  .ichip-spark {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    width: 14px;
+    height: 14px;
+    background: var(--color-signal);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: ichip-spark 1.6s ease-in-out infinite;
+  }
+  @keyframes ichip-pop {
+    0% {
+      scale: 0.9;
+    }
+    60% {
+      scale: 1.08;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  @keyframes ichip-spark {
+    50% {
+      scale: 0.6;
+      rotate: 45deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ichip,
+    .ichip * {
+      animation: none !important;
+      transition-duration: 0.01s !important;
+    }
+  }
+}
