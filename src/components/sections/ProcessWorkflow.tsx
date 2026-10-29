@@ -230,7 +230,7 @@ export function ProcessWorkflow({ title, sub, steps }: { title: string; sub: str
         </div>
 
         {/* Detail for the active stage */}
-        <div className="wf-hud shell">
+        <div className="wf-hud">
           <div key={cur.n} className="wf-hud-card" aria-live="polite">
             <p className="mono flex items-center gap-2 text-[11px] tracking-[0.16em] text-muted">
               <span className="h-1.5 w-1.5 bg-signal" />

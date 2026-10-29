@@ -183,7 +183,7 @@ export function PartnerChapters({ items }: { items: Partner[] }) {
                 <span className="h-2 w-2" style={{ background: tint }} />
                 {cur.tab}
               </p>
-              <h3 className="h3 max-w-[30ch] !text-[clamp(1.75rem,3.6vw,3.6rem)] !leading-[1.05] !tracking-[-0.035em]">{cur.title}</h3>
+              <h3 className="h3 max-w-[30ch] !text-[clamp(1.6rem,2.9vw,2.9rem)] !leading-[1.05] !tracking-[-0.035em]">{cur.title}</h3>
               <p className="pch-sub">{cur.sub}</p>
             </div>
 
