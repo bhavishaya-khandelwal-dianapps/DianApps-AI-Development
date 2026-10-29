@@ -54,22 +54,21 @@ export function PartnerChapters({ items }: { items: Partner[] }) {
       setPinned(true);
       const ring = ringRef.current!;
       const arc = ring.querySelector<SVGCircleElement>(".pch-arc");
-      const ease = gsap.parseEase("sine.inOut");
       let last = -1;
       const st = ScrollTrigger.create({
         trigger: stageRef.current,
         start: "top top",
-        end: () => `+=${window.innerHeight * 4.5}`,
+        end: () => `+=${window.innerHeight * 2.8}`,
         pin: true,
         scrub: 1.1,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const f = self.progress * 6;
-          // Hold each offering at the front for half its step, then ease round
+          // The ring turns continuously with scroll (no holds), reaching each
+          // offering mid-step; the chapter changes as it passes the front
           const step = Math.min(5, Math.floor(f));
-          const within = f - step;
-          const turn = step + (step < 5 ? ease(Math.max(0, (within - 0.5) / 0.5)) : 0);
+          const turn = Math.min(5, Math.max(0, f - 0.5));
           ring.style.setProperty("--turn", turn.toFixed(4));
           arc?.style.setProperty("stroke-dashoffset", (1 - Math.min(1, f / 6)).toFixed(4));
           segsRef.current.forEach((s, i) => s?.style.setProperty("--k", Math.min(1, Math.max(0, f - i)).toFixed(3)));
@@ -184,7 +183,7 @@ export function PartnerChapters({ items }: { items: Partner[] }) {
                 <span className="h-2 w-2" style={{ background: tint }} />
                 {cur.tab}
               </p>
-              <h3 className="h3 max-w-[30ch] !text-[clamp(1.5rem,2.3vw,2.2rem)]">{cur.title}</h3>
+              <h3 className="h3 max-w-[30ch] !text-[clamp(1.75rem,3.6vw,3.6rem)] !leading-[1.05] !tracking-[-0.035em]">{cur.title}</h3>
               <p className="pch-sub">{cur.sub}</p>
             </div>
 

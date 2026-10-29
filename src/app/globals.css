@@ -2424,8 +2424,8 @@ details.acc summary::-webkit-details-marker {
   /* Copy and chapters (static: a tappable list) */
   .pch-sub {
     margin-top: 1rem;
-    max-width: 40rem;
-    font-size: 1rem;
+    max-width: 42rem;
+    font-size: clamp(1rem, 1.3vw, 1.3rem);
     line-height: 1.6;
     color: rgb(255 255 255 / 0.62);
   }
@@ -2488,7 +2488,7 @@ details.acc summary::-webkit-details-marker {
     }
     .pch-chapters {
       position: relative;
-      min-height: 13rem;
+      min-height: 17rem;
       border: 0;
     }
     .pch-chapter {
@@ -2513,12 +2513,12 @@ details.acc summary::-webkit-details-marker {
     }
     .pch-num {
       display: block;
-      font-size: 13px;
+      font-size: 14px;
     }
     .pch-title {
       display: block;
       margin: 0.6rem 0 0.75rem;
-      font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+      font-size: clamp(2rem, 3.6vw, 3.6rem);
       line-height: 1.05;
       letter-spacing: -0.035em;
       color: #fff;
@@ -2526,8 +2526,8 @@ details.acc summary::-webkit-details-marker {
     }
     .pch-text {
       display: block;
-      max-width: 34rem;
-      font-size: 1.05rem;
+      max-width: 38rem;
+      font-size: clamp(1.05rem, 1.3vw, 1.3rem);
     }
     .pch-progress {
       display: flex;
