@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import {
   siClaude,
   siDocker,
@@ -61,7 +62,7 @@ export const TILES: Tile[] = [
 function LogoMark({ logo, name }: { logo: Logo; name: string }) {
   if (logo.kind === "img") {
     // eslint-disable-next-line @next/next/no-img-element -- tiny decorative SVGs
-    return <img src={logo.src} alt="" className="h-[52%] w-[52%] object-contain" draggable={false} data-name={name} />;
+    return <img src={asset(logo.src)} alt="" className="h-[52%] w-[52%] object-contain" draggable={false} data-name={name} />;
   }
   return (
     <svg viewBox="0 0 24 24" className="h-[50%] w-[50%]" fill={`#${logo.icon.hex}`} aria-hidden="true">

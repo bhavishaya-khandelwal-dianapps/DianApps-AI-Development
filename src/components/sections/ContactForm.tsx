@@ -41,6 +41,12 @@ export function ContactForm() {
       if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first.key}"]`)?.focus();
       return;
     }
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      // Static hosting (GitHub Pages preview) has no /api route to receive the form.
+      setServerMsg("This is a static preview, so online submissions aren’t connected and your message was not sent. Please reach out through your DianApps contact directly.");
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
     setServerMsg("");
     try {
