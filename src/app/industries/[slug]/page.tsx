@@ -6,6 +6,9 @@ import { industries } from "@/content/home";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
 
+// Every slug is prerendered via generateStaticParams, so blocking on params is fine.
+export const instant = false;
+
 export function generateStaticParams() {
   return industries.map((s) => ({ slug: s.slug }));
 }

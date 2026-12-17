@@ -55,4 +55,10 @@ export const sitemapGroups: SitemapGroup[] = [
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export const itemHref = (g: SitemapGroup, item: string) => `/services/${g.service}#${slugify(item)}`;
+// Expertise items that have their own page. Everything else links to its parent service.
+const dedicatedPages: Record<string, string> = {
+  "AI Development": "/ai-development-services",
+};
+
+export const itemHref = (g: SitemapGroup, item: string) =>
+  dedicatedPages[item] ?? `/services/${g.service}#${slugify(item)}`;
